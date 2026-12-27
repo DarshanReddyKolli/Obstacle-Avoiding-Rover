@@ -1,13 +1,13 @@
 #include <Servo.h>
 
-// Pins from the project's wiring table
+
 const int TRIG_PIN = 10;
 const int ECHO_PIN = 11;
 const int SERVO_PIN = 9;
 
 const int NUM_ANGLES = 3;
-const int angles[NUM_ANGLES] = {150, 90, 30};  // left, centre, right
-float distances[NUM_ANGLES];                   // one reading per angle
+const int angles[NUM_ANGLES] = {150, 90, 30};
+float distances[NUM_ANGLES];                   
 
 Servo scanner;
 
@@ -18,15 +18,15 @@ float readDistanceCm() {
   delayMicroseconds(10);
   digitalWrite(TRIG_PIN, LOW);
 
-  long duration = pulseIn(ECHO_PIN, HIGH, 30000);  // give up after 30 ms
-  if (duration == 0) return -1;                    // -1 means no echo
+  long duration = pulseIn(ECHO_PIN, HIGH, 30000);  
+  if (duration == 0) return -1;                    
   return duration * 0.0343 / 2;
 }
 
 void scan() {
   for (int i = 0; i < NUM_ANGLES; i++) {
     scanner.write(angles[i]);
-    delay(400);  // let the servo arrive before measuring
+    delay(400);  
     distances[i] = readDistanceCm();
 
     Serial.print("Angle ");
@@ -47,13 +47,13 @@ void setup() {
 void loop() {
   scan();
 
-  // Task 3: pick the most open direction
+  
   int best = 0;
   float bestDistance = 0;
 
   for (int i = 0; i < NUM_ANGLES; i++) {
     float d = distances[i];
-    if (d < 0) d = 400;  // no echo: treat as open
+    if (d < 0) d = 400;  
 
     if (d > bestDistance) {
       bestDistance = d;
@@ -64,7 +64,7 @@ void loop() {
   Serial.print("Most open direction: ");
   Serial.print(angles[best]);
   Serial.println(" degrees");
-  scanner.write(angles[best]);  // point the sensor that way
+  scanner.write(angles[best]);  
 
   Serial.println("---");
   delay(1000);
