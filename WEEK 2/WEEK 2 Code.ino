@@ -46,7 +46,6 @@ void setup() {
 
 void loop() {
   scan();
-  // Task 3: find the most open direction here
   Serial.println("---");
   delay(1000);
 }
