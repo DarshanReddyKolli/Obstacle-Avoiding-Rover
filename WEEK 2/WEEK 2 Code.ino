@@ -46,6 +46,26 @@ void setup() {
 
 void loop() {
   scan();
+
+  // Task 3: pick the most open direction
+  int best = 0;
+  float bestDistance = 0;
+
+  for (int i = 0; i < NUM_ANGLES; i++) {
+    float d = distances[i];
+    if (d < 0) d = 400;  // no echo: treat as open
+
+    if (d > bestDistance) {
+      bestDistance = d;
+      best = i;
+    }
+  }
+
+  Serial.print("Most open direction: ");
+  Serial.print(angles[best]);
+  Serial.println(" degrees");
+  scanner.write(angles[best]);  // point the sensor that way
+
   Serial.println("---");
   delay(1000);
 }
